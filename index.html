@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>너 지금 무슨말을 하는거야?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <!-- 첫 화면 -->
+  <section id="home">
+    <h1>너 지금<br>무슨말을 하는거야?</h1>
+    <p class="theme">고백하다가 불륜을,<br>사과하다가 유전자 검사증을<br>언급해야 할지도</p>
+    <input id="name" maxlength="10" placeholder="닉네임" autocomplete="off">
+    <button id="create" class="primary">방 만들기</button>
+    <div class="row">
+      <input id="code" maxlength="5" placeholder="방 코드" autocomplete="off" autocapitalize="characters">
+      <button id="join">참가하기</button>
+    </div>
+    <details>
+      <summary>게임 방법</summary>
+      <ol>
+        <li>5명이 무작위 순서로, 5라운드 동안 한 번씩 말해요.</li>
+        <li>1라운드는 카드 1장, 2라운드는 2장 … 5라운드는 5장을 대사에 녹여요. 발언 시간 2분.</li>
+        <li>시간이 끝나면 작성 중인 대사가 전송되고 부족한 카드는 자동 선택. 빈칸이면 실패 1점.</li>
+        <li>나머지 4명이 30초 안에 판정. 안 누르면 ‘납득했어.’ ‘너 지금 무슨말을 하는거야?’ 1개당 실패 1점.</li>
+        <li>라운드 사이 30초 동안 카드 1장을 버리고 새로 받아요.</li>
+        <li>실패 점수가 가장 높은 사람이 져요.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- 대기실 -->
+  <section id="lobby" hidden>
+    <p class="muted">방 코드</p>
+    <div id="roomcode"></div>
+    <button id="share">초대 링크 복사</button>
+    <ul id="members"></ul>
+    <button id="start" class="primary">게임 시작</button>
+    <button id="leave" class="link">나가기</button>
+  </section>
+
+  <!-- 게임 -->
+  <section id="game" hidden>
+    <div id="record">
+      <header>
+        <div class="title"><h2>너 지금 무슨말을 하는거야?</h2><span id="date"></span></div>
+        <p id="situation"></p>
+        <p id="order"></p>
+      </header>
+      <div id="log"></div>
+      <div id="result" hidden></div>
+    </div>
+    <div id="endbtns" hidden>
+      <button id="save" class="primary">대화 기록 이미지 저장</button>
+      <button id="restart">같은 방에서 다시 하기</button>
+      <button id="exit" class="link">처음으로</button>
+    </div>
+  </section>
+</main>
+
+<footer id="panel" hidden>
+  <div class="status"><span id="phase"></span><span id="timer"></span></div>
+  <div id="hand"></div>
+  <div id="action"></div>
+</footer>
+
+<div id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
